@@ -1,0 +1,26 @@
+{
+  "business": "Spoke & Spanner (fictional example)",
+  "date": "2026-05-15",
+  "place": "Linlithgow, Scotland",
+  "goal": "More repair bookings",
+  "sources": {
+    "S1": "15 May · Fictional owner brief. Mobile repairs only, Tuesday to Saturday. The intended booking path is /request.",
+    "S2": "15 May · Mobile tester notes. The main button reached /book twice and displayed Page not found. The form opened at /request. No submission made.",
+    "S3": "15 May · Owner-supplied Maps screenshot. Linlithgow service area, Tuesday to Saturday, no street address and a link to the homepage.",
+    "S4": "15 May · Linked Instagram account. Bio says Monday to Saturday and points to /book. Two recent posts show repair work.",
+    "S5": "15 May · Search consent screen prevented inspection. Reviews were also unavailable.",
+    "S6": "15 May · Profile metrics for two comparable, complete 28-day periods. Call clicks went from 0 to 6 and website clicks from 20 to 15. No enquiry log."
+  },
+  "areas": {
+    "Website": {"status":"Fix","finding":"The main booking button reaches a missing page. The intended form opens, but delivery is untested.","sources":["S1","S2"]},
+    "Google Business Profile": {"status":"Working","finding":"Area and hours match the owner’s brief. A hidden street address suits a mobile-only service. The homepage link still leads into the website issue.","sources":["S1","S3","S2"]},
+    "Local search": {"status":"Not checked","finding":"Access was blocked. No conclusion about visibility.","sources":["S5"]},
+    "Reviews": {"status":"Not checked","finding":"No review sample was available.","sources":["S5"]},
+    "Social": {"status":"Fix","finding":"Instagram repeats the broken booking link and offers Mondays when the business is closed.","sources":["S1","S2","S4"]}
+  },
+  "actions": [
+    {"when":"Now","task":"Point the website and Instagram booking links to /request.","owner":"Owner and website editor","effort":"Estimated 20–40 minutes","verify":"Both links open the right form on a phone. The owner separately confirms a permitted test arrives in the inbox.","sources":["S1","S2","S4"]},
+    {"when":"Next","task":"Change the Instagram bio to ‘Mobile bike repairs in Linlithgow · Tuesday to Saturday’.","owner":"Owner","effort":"Estimated 5 minutes","verify":"Public hours match the website and Maps.","sources":["S1","S3","S4"]}
+  ],
+  "follow_up": "Profile call clicks rose by 6 from zero. Website clicks fell by 5 (25%). Neither measures completed bookings (S6). For the next 28 days, record confirmed bookings and the source customers give. Use that as a baseline for the following 28 days."
+}
